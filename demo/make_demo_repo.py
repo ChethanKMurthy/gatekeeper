@@ -86,8 +86,18 @@ BRANCHES: dict[str, tuple[str, list[Edit]]] = {
 }
 
 
+def _identity() -> dict[str, str]:
+    """Your git identity if one is configured, else a placeholder (CI runners have none)."""
+    configured = subprocess.run(["git", "config", "--get", "user.email"], capture_output=True, text=True, check=False)
+    if configured.stdout.strip():
+        return {}
+    return {"GIT_AUTHOR_NAME": "shopcart demo", "GIT_AUTHOR_EMAIL": "demo@example.invalid",
+            "GIT_COMMITTER_NAME": "shopcart demo", "GIT_COMMITTER_EMAIL": "demo@example.invalid"}  # fmt: skip
+
+
 def git(repo: Path, *args: str) -> str:
-    env = {**os.environ, "GIT_AUTHOR_DATE": "2026-12-01T10:00:00Z", "GIT_COMMITTER_DATE": "2026-12-01T10:00:00Z"}
+    env = {**os.environ, **_identity(), "GIT_AUTHOR_DATE": "2026-12-01T10:00:00Z",
+           "GIT_COMMITTER_DATE": "2026-12-01T10:00:00Z"}  # fmt: skip
     return subprocess.run(["git", *args], cwd=repo, env=env, check=True, capture_output=True, text=True).stdout
 
 
