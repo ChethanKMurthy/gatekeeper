@@ -1,0 +1,332 @@
+{
+  "manifest": {
+    "generated_at": "2026-12-08T14:16:41+00:00",
+    "gatekeeper_version": "0.1.0",
+    "dataset": "/Users/chethan356/projects/gatekeeper/eval/dataset",
+    "cases": 20,
+    "negative_controls": 5,
+    "labels": 20,
+    "selection": "smoke",
+    "bootstrap_samples": 1000,
+    "matching": "same category and file, lines overlapping within \u00b13, one-to-one (ChangeGuard rules)",
+    "mode": "replay",
+    "spent_usd": 0.0,
+    "max_spend_usd": 25.0
+  },
+  "systems": [
+    {
+      "system": "changeguard",
+      "description": "ChangeGuard deterministic and heuristic rules, no model",
+      "cases": 20,
+      "cases_scored": 20,
+      "errors": 0,
+      "replay_misses": 0,
+      "overall": {
+        "tp": 20,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "ci95": {
+        "precision": [
+          1.0,
+          1.0
+        ],
+        "recall": [
+          1.0,
+          1.0
+        ],
+        "f1": [
+          1.0,
+          1.0
+        ],
+        "fp_per_negative_case": [
+          0.0,
+          0.0
+        ],
+        "unsupported_rate": [
+          0.0,
+          0.0
+        ],
+        "cost_per_case_usd": [
+          0.0,
+          0.0
+        ]
+      },
+      "negative_cases": 5,
+      "fp_per_negative_case": 0.0,
+      "reported_findings": 29,
+      "unsupported_findings": 0,
+      "unsupported_rate": 0.0,
+      "candidate_claims": 29,
+      "rejected_by_verification": 0,
+      "cost_per_case_usd": 0.0,
+      "total_cost_usd": 0.0,
+      "duration_ms": {
+        "p50": 12.9,
+        "p95": 20.2
+      }
+    }
+  ],
+  "cases": {
+    "changeguard": [
+      {
+        "case": "h2-py-neg-validation-001",
+        "negative": true,
+        "matched": [],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 22.6,
+        "error": null
+      },
+      {
+        "case": "ho-py-injection-001",
+        "negative": false,
+        "matched": [
+          "L1",
+          "L2"
+        ],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 14.5,
+        "error": null
+      },
+      {
+        "case": "ho-py-neg-logging-001",
+        "negative": true,
+        "matched": [],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 12.4,
+        "error": null
+      },
+      {
+        "case": "js-security-001",
+        "negative": false,
+        "matched": [
+          "L1"
+        ],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 1.4,
+        "error": null
+      },
+      {
+        "case": "json-deps-001",
+        "negative": false,
+        "matched": [
+          "L1",
+          "L2",
+          "L3"
+        ],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.9,
+        "error": null
+      },
+      {
+        "case": "py-breaking-001",
+        "negative": false,
+        "matched": [
+          "L1"
+        ],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 12.9,
+        "error": null
+      },
+      {
+        "case": "py-breaking-003",
+        "negative": false,
+        "matched": [
+          "L1"
+        ],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 14.1,
+        "error": null
+      },
+      {
+        "case": "py-coverage-001",
+        "negative": false,
+        "matched": [
+          "L1"
+        ],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 16.2,
+        "error": null
+      },
+      {
+        "case": "py-error-001",
+        "negative": false,
+        "matched": [
+          "L1"
+        ],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 12.0,
+        "error": null
+      },
+      {
+        "case": "py-logic-001",
+        "negative": false,
+        "matched": [
+          "L1"
+        ],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 11.9,
+        "error": null
+      },
+      {
+        "case": "py-migration-001",
+        "negative": false,
+        "matched": [
+          "L1"
+        ],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 7.5,
+        "error": null
+      },
+      {
+        "case": "py-neg-001",
+        "negative": true,
+        "matched": [],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 12.9,
+        "error": null
+      },
+      {
+        "case": "py-neg-002",
+        "negative": true,
+        "matched": [],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 20.2,
+        "error": null
+      },
+      {
+        "case": "py-secret-001",
+        "negative": false,
+        "matched": [
+          "L1"
+        ],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 16.4,
+        "error": null
+      },
+      {
+        "case": "py-security-001",
+        "negative": false,
+        "matched": [
+          "L1",
+          "L2"
+        ],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 15.2,
+        "error": null
+      },
+      {
+        "case": "py-test-001",
+        "negative": false,
+        "matched": [
+          "L1",
+          "L2"
+        ],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 16.2,
+        "error": null
+      },
+      {
+        "case": "sql-migration-001",
+        "negative": false,
+        "matched": [
+          "L1"
+        ],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 1.5,
+        "error": null
+      },
+      {
+        "case": "ts-breaking-001",
+        "negative": false,
+        "matched": [
+          "L1"
+        ],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 1.7,
+        "error": null
+      },
+      {
+        "case": "ts-neg-001",
+        "negative": true,
+        "matched": [],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 1.3,
+        "error": null
+      },
+      {
+        "case": "ts-security-001",
+        "negative": false,
+        "matched": [
+          "L1"
+        ],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.9,
+        "error": null
+      }
+    ]
+  }
+}

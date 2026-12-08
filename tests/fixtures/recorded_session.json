@@ -1,0 +1,9 @@
+{
+  "model": "claude-sonnet-5-5",
+  "duration_ms": 61234,
+  "duration_api_ms": 48000,
+  "num_turns": 14,
+  "total_cost_usd": 0.4123,
+  "usage": {"input_tokens": 52000, "output_tokens": 6100, "cache_read_input_tokens": 210000, "cache_creation_input_tokens": 18000},
+  "final_text": "Review complete.\n\n```json\n{\"findings\": [{\"id\": \"F1\", \"file\": \"src/shipping/checkout.py\", \"lines\": [5, 5], \"severity\": \"high\", \"category\": \"breaking_change\", \"claim\": \"`checkout_total` still passes `insured=` to `shipping_cost`, which no longer accepts it, so checkout raises TypeError.\", \"evidence_ids\": [\"{CALLER_ID}\"], \"status\": \"verified\"}, {\"id\": \"F2\", \"file\": \"src/shipping/rates.py\", \"lines\": [6, 7], \"severity\": \"medium\", \"category\": \"logic_change\", \"claim\": \"Express shipping now costs 80% more for 12 regions.\", \"evidence_ids\": [\"GK-123456789abc\"]}], \"summary\": \"One breaking caller.\"}\n```"
+}

@@ -1,0 +1,41 @@
+name: Nightly evaluation
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+    inputs:
+      live:
+        description: "Call the model for cases without recordings (spends API credit)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    name: 20-case smoke subset vs committed baseline
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - run: uv sync --locked
+      - name: Run the smoke subset
+        run: |
+          systems=changeguard
+          # Model-backed systems are checked once they have a committed baseline entry.
+          if grep -q '"gatekeeper"' eval/baselines/smoke.json; then systems="$systems,gatekeeper"; fi
+          live=""
+          if [ "${{ inputs.live }}" = "true" ]; then live="--live --max-spend 10"; fi
+          uv run gatekeeper eval --smoke --systems "$systems" $live --check-baseline --max-drop 5
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: smoke-report
+          path: eval/reports/smoke.*

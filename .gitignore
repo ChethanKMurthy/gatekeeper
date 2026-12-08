@@ -1,0 +1,13 @@
+.env
+.env.*
+.venv/
+__pycache__/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.gatekeeper/
+eval/outputs/
+dist/
+
+# benchmark mining cache
+eval/.mining/

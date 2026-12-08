@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Runs the Gatekeeper CLI for the plugin. Resolution order:
+#   1. GATEKEEPER_SOURCE: a local checkout (uv run --project).
+#   2. a `gatekeeper` already on PATH outside this plugin (pip/uv tool install).
+#   3. uvx from the pinned GitHub release.
+set -euo pipefail
+here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+if [[ -n "${GATEKEEPER_SOURCE:-}" ]]; then
+  exec uv run --quiet --project "$GATEKEEPER_SOURCE" gatekeeper "$@"
+fi
+while IFS= read -r candidate; do
+  if [[ "$(cd "$(dirname "$candidate")" && pwd)" != "$here" ]]; then
+    exec "$candidate" "$@"
+  fi
+done < <(type -ap gatekeeper || true)
+exec uvx --quiet --from "git+https://github.com/ChethanKMurthy/gatekeeper@${GATEKEEPER_REF:-main}" gatekeeper "$@"

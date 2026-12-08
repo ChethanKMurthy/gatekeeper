@@ -1,0 +1,57 @@
+name: Gatekeeper review
+
+on:
+  pull_request:
+    types: [opened, synchronize, ready_for_review, reopened]
+
+concurrency:
+  group: gatekeeper-review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  review:
+    if: github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pull-requests: write
+      issues: read
+      id-token: write
+      security-events: write
+    env:
+      # The review guard is on for the whole job, not just once a run has begun.
+      GATEKEEPER_ENFORCE: "1"
+      GATEKEEPER_MAX_BUDGET_USD: "2"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # the base revision must be present for the diff and the base worktree
+      - uses: astral-sh/setup-uv@v6
+      - name: Install the Gatekeeper CLI
+        run: uv tool install "git+https://github.com/ChethanKMurthy/gatekeeper@main"
+      - name: Build the sandbox image
+        run: docker build -t gatekeeper-sandbox:1 - < <(curl -fsSL https://raw.githubusercontent.com/ChethanKMurthy/gatekeeper/main/docker/sandbox.Dockerfile)
+      - uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          plugin_marketplaces: https://github.com/ChethanKMurthy/gatekeeper.git
+          plugins: gatekeeper@gatekeeper
+          prompt: "/gatekeeper:review --base origin/${{ github.base_ref }} --comment ${{ github.repository }}/pull/${{ github.event.pull_request.number }}"
+          claude_args: >-
+            --max-turns 30
+            --allowedTools "Bash(gatekeeper begin:*),Bash(gatekeeper finalize:*),Bash(gatekeeper evidence:*),Bash(gh pr view:*),Bash(gh pr comment:*),Read,Grep,Glob,Write,mcp__plugin_gatekeeper_gatekeeper,mcp__plugin_gatekeeper_sandbox"
+      - name: Upload SARIF to code scanning
+        if: always() && hashFiles('.gatekeeper/work/out/gatekeeper.sarif') != ''
+        uses: github/codeql-action/upload-sarif@v4
+        with:
+          sarif_file: .gatekeeper/work/out/gatekeeper.sarif
+          category: gatekeeper
+      - name: Keep the review outputs
+        if: always() && hashFiles('.gatekeeper/work/out/*') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: gatekeeper-review
+          path: |
+            .gatekeeper/work/out/
+            .gatekeeper/trace.jsonl

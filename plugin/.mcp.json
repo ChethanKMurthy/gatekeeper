@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "gatekeeper": {
+      "type": "stdio",
+      "command": "${CLAUDE_PLUGIN_ROOT}/bin/gatekeeper",
+      "args": ["mcp"]
+    },
+    "sandbox": {
+      "type": "stdio",
+      "command": "${CLAUDE_PLUGIN_ROOT}/bin/gatekeeper",
+      "args": ["mcp", "--sandbox"]
+    }
+  }
+}

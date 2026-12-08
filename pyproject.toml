@@ -1,0 +1,91 @@
+[project]
+name = "gatekeeper"
+version = "0.1.0"
+description = "Evidence-grounded pull-request review agent built on Claude and ChangeGuard."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = "MIT"
+authors = [{ name = "Chethan K Murthy" }]
+dependencies = [
+  "changeguard @ git+https://github.com/ChethanKMurthy/changeguard@main#subdirectory=backend",
+  "mcp>=2.3,<3",
+  "claude-agent-sdk>=0.2.190",
+  "anthropic>=2.18",
+  "pydantic>=2.8",
+  "pyyaml>=6.0",
+]
+
+[project.scripts]
+gatekeeper = "gatekeeper.cli:main"
+gatekeeper-mcp = "gatekeeper.mcp_server.server:main"
+gatekeeper-hook = "gatekeeper.hooks.cli:main"
+
+[dependency-groups]
+dev = [
+  "pytest>=8.3",
+  "pytest-asyncio>=0.24",
+  "ruff>=0.6",
+  "mypy>=1.11",
+  "types-PyYAML>=6.0",
+]
+
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/gatekeeper"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"plugin" = "gatekeeper/plugin"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+src = ["src", "tests", "scripts"]
+extend-exclude = ["tests/fixtures", "demo/app", "eval/dataset"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "S", "PT", "C4", "PIE", "RET", "ASYNC"]
+ignore = [
+  "E501",   # long lines are left to the formatter
+  "S101",   # assert is fine for internal invariants
+  "S603",   # subprocess with fixed argv lists is intentional (git, docker, ruff)
+  "RUF001", # unicode in user-facing text is deliberate
+  "PT018",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S105", "S106", "S108", "S311", "S607", "PT011"]
+"scripts/**" = ["S607", "T201"]
+"demo/**" = ["S607"]
+"src/gatekeeper/changes.py" = ["S607"]
+"src/gatekeeper/session.py" = ["S607"]
+"src/gatekeeper/mining.py" = ["S607"]
+"src/gatekeeper/sandbox.py" = ["S607"]
+"src/gatekeeper/evals/**" = ["S607", "S311"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unreachable = true
+mypy_path = "src"
+packages = ["gatekeeper"]
+
+[[tool.mypy.overrides]]
+module = ["changeguard.*"]
+follow_untyped_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+norecursedirs = [".*", "fixtures"]
+addopts = "-ra --strict-markers"
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+markers = [
+  "docker: needs a running Docker daemon (skipped otherwise; CI runs them)",
+  "slow: runs the full ChangeGuard pipeline on several dataset cases",
+]

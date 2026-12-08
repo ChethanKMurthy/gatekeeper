@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "gatekeeper": {
+      "type": "stdio",
+      "command": "uv",
+      "args": ["run", "--quiet", "gatekeeper-mcp"]
+    },
+    "sandbox": {
+      "type": "stdio",
+      "command": "uv",
+      "args": ["run", "--quiet", "gatekeeper-mcp", "--sandbox"]
+    }
+  }
+}

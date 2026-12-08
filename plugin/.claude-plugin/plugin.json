@@ -1,0 +1,11 @@
+{
+  "name": "gatekeeper",
+  "displayName": "Gatekeeper",
+  "version": "0.1.0",
+  "description": "Evidence-grounded pull-request review: ChangeGuard analysis tools over MCP, three review subagents, a sandbox for reproduction tests, and hooks that keep the review offline and read-only.",
+  "author": { "name": "Chethan K Murthy", "url": "https://github.com/ChethanKMurthy" },
+  "homepage": "https://github.com/ChethanKMurthy/gatekeeper",
+  "repository": "https://github.com/ChethanKMurthy/gatekeeper",
+  "license": "MIT",
+  "keywords": ["code-review", "pull-request", "static-analysis", "mcp", "security"]
+}

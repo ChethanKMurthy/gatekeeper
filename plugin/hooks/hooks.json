@@ -1,0 +1,28 @@
+{
+  "description": "Gatekeeper review guard: deny network and out-of-workspace writes, trace every tool call, and hold the stop until serious findings have evidence. Active only while a review run is in progress (or with GATEKEEPER_ENFORCE=1).",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          { "type": "command", "command": "${CLAUDE_PLUGIN_ROOT}/bin/gatekeeper", "args": ["hook", "pre-tool-use"], "timeout": 30, "onFailure": "block" }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          { "type": "command", "command": "${CLAUDE_PLUGIN_ROOT}/bin/gatekeeper", "args": ["hook", "post-tool-use"], "timeout": 30 }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          { "type": "command", "command": "${CLAUDE_PLUGIN_ROOT}/bin/gatekeeper", "args": ["hook", "stop"], "timeout": 120 }
+        ]
+      }
+    ]
+  }
+}

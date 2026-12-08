@@ -1,0 +1,22 @@
+# 20-case smoke subset for the nightly regression check: every split and language,
+# the main risk categories, and 5 negative controls.
+py-breaking-001
+py-breaking-003
+py-coverage-001
+py-error-001
+py-logic-001
+py-migration-001
+py-secret-001
+py-security-001
+py-test-001
+py-neg-001
+py-neg-002
+ts-breaking-001
+ts-security-001
+ts-neg-001
+js-security-001
+json-deps-001
+sql-migration-001
+ho-py-injection-001
+ho-py-neg-logging-001
+h2-py-neg-validation-001

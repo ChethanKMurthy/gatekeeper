@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Lint, type-check and test
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - run: uv sync --locked
+      - name: Lint
+        run: uv run ruff check . && uv run ruff format --check .
+      - name: Type-check
+        run: uv run mypy src
+      - name: Test
+        run: uv run pytest -q
+      - name: README results table is current
+        run: uv run python scripts/update_readme_results.py --check
+
+  sandbox:
+    name: Sandbox isolation tests (Docker)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - run: uv sync --locked
+      - name: Build the sandbox image
+        run: docker build -f docker/sandbox.Dockerfile -t gatekeeper-sandbox:1 docker
+      - name: Run the container tests
+        run: uv run pytest -q -m docker tests/test_sandbox.py -rs
+
+  deterministic-eval:
+    name: ChangeGuard-only evaluation (no model calls)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - run: uv sync --locked
+      - name: Smoke subset against the committed baseline
+        run: uv run gatekeeper eval --smoke --systems changeguard --check-baseline --quiet

@@ -1,0 +1,12 @@
+# Repositories to mine for bug-introducing changes (scripts/mine_bug_changes.py).
+# Licences checked on GitHub on 2026-12-08; re-check before publishing mined cases.
+psf/requests                    # Apache-2.0
+pydantic/pydantic               # MIT
+Textualize/rich                 # MIT
+fastapi/typer                   # MIT
+python-attrs/attrs              # MIT
+arrow-py/arrow                  # Apache-2.0
+more-itertools/more-itertools   # MIT
+marshmallow-code/marshmallow    # MIT
+psf/black                       # MIT
+jazzband/tablib                 # MIT

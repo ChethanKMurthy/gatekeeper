@@ -1,0 +1,28 @@
+{
+  "enableAllProjectMcpServers": true,
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          { "type": "command", "command": "uv", "args": ["run", "--quiet", "gatekeeper-hook", "pre-tool-use"], "timeout": 30 }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          { "type": "command", "command": "uv", "args": ["run", "--quiet", "gatekeeper-hook", "post-tool-use"], "timeout": 30 }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          { "type": "command", "command": "uv", "args": ["run", "--quiet", "gatekeeper-hook", "stop"], "timeout": 120 }
+        ]
+      }
+    ]
+  }
+}

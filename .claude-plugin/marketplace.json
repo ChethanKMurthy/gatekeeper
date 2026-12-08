@@ -1,0 +1,12 @@
+{
+  "name": "gatekeeper",
+  "description": "Gatekeeper: evidence-grounded pull-request review for Claude Code.",
+  "owner": { "name": "Chethan K Murthy", "url": "https://github.com/ChethanKMurthy" },
+  "plugins": [
+    {
+      "name": "gatekeeper",
+      "source": "./plugin",
+      "description": "Review a branch or pull request with /gatekeeper:review. Findings must cite tool evidence or a reproducing test."
+    }
+  ]
+}

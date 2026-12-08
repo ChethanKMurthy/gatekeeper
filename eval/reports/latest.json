@@ -1,0 +1,2772 @@
+{
+  "manifest": {
+    "generated_at": "2026-12-08T14:16:43+00:00",
+    "gatekeeper_version": "0.1.0",
+    "dataset": "/Users/chethan356/projects/gatekeeper/eval/dataset",
+    "cases": 67,
+    "negative_controls": 9,
+    "labels": 65,
+    "selection": "all",
+    "bootstrap_samples": 1000,
+    "matching": "same category and file, lines overlapping within \u00b13, one-to-one (ChangeGuard rules)",
+    "mode": "replay",
+    "spent_usd": 0.0,
+    "max_spend_usd": 25.0
+  },
+  "systems": [
+    {
+      "system": "changeguard",
+      "description": "ChangeGuard deterministic and heuristic rules, no model",
+      "cases": 67,
+      "cases_scored": 67,
+      "errors": 0,
+      "replay_misses": 0,
+      "overall": {
+        "tp": 61,
+        "fp": 0,
+        "fn": 4,
+        "precision": 1.0,
+        "recall": 0.9385,
+        "f1": 0.9683
+      },
+      "ci95": {
+        "precision": [
+          1.0,
+          1.0
+        ],
+        "recall": [
+          0.873,
+          0.9855
+        ],
+        "f1": [
+          0.9322,
+          0.9927
+        ],
+        "fp_per_negative_case": [
+          0.0,
+          0.0
+        ],
+        "unsupported_rate": [
+          0.0,
+          0.0
+        ],
+        "cost_per_case_usd": [
+          0.0,
+          0.0
+        ]
+      },
+      "negative_cases": 9,
+      "fp_per_negative_case": 0.0,
+      "reported_findings": 102,
+      "unsupported_findings": 0,
+      "unsupported_rate": 0.0,
+      "candidate_claims": 102,
+      "rejected_by_verification": 0,
+      "cost_per_case_usd": 0.0,
+      "total_cost_usd": 0.0,
+      "duration_ms": {
+        "p50": 12.1,
+        "p95": 15.3
+      }
+    },
+    {
+      "system": "builtin-review",
+      "description": "Claude Code headless with the built-in /code-review",
+      "cases": 67,
+      "cases_scored": 0,
+      "errors": 67,
+      "replay_misses": 67,
+      "overall": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "ci95": {
+        "precision": [
+          null,
+          null
+        ],
+        "recall": [
+          null,
+          null
+        ],
+        "f1": [
+          null,
+          null
+        ],
+        "fp_per_negative_case": [
+          null,
+          null
+        ],
+        "unsupported_rate": [
+          null,
+          null
+        ],
+        "cost_per_case_usd": [
+          null,
+          null
+        ]
+      },
+      "negative_cases": 0,
+      "fp_per_negative_case": null,
+      "reported_findings": 0,
+      "unsupported_findings": 0,
+      "unsupported_rate": null,
+      "candidate_claims": 0,
+      "rejected_by_verification": 0,
+      "cost_per_case_usd": null,
+      "total_cost_usd": 0.0,
+      "duration_ms": {
+        "p50": null,
+        "p95": null
+      }
+    },
+    {
+      "system": "gatekeeper",
+      "description": "Gatekeeper agent pipeline (scout, repro, verifier, verify())",
+      "cases": 67,
+      "cases_scored": 0,
+      "errors": 67,
+      "replay_misses": 67,
+      "overall": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "ci95": {
+        "precision": [
+          null,
+          null
+        ],
+        "recall": [
+          null,
+          null
+        ],
+        "f1": [
+          null,
+          null
+        ],
+        "fp_per_negative_case": [
+          null,
+          null
+        ],
+        "unsupported_rate": [
+          null,
+          null
+        ],
+        "cost_per_case_usd": [
+          null,
+          null
+        ]
+      },
+      "negative_cases": 0,
+      "fp_per_negative_case": null,
+      "reported_findings": 0,
+      "unsupported_findings": 0,
+      "unsupported_rate": null,
+      "candidate_claims": 0,
+      "rejected_by_verification": 0,
+      "cost_per_case_usd": null,
+      "total_cost_usd": 0.0,
+      "duration_ms": {
+        "p50": null,
+        "p95": null
+      }
+    }
+  ],
+  "cases": {
+    "changeguard": [
+      {
+        "case": "h2-js-describe-skip-001",
+        "negative": false,
+        "matched": [
+          "L1"
+        ],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 7.6,
+        "error": null
+      },
+      {
+        "case": "h2-py-flask-debug-001",
+        "negative": false,
+        "matched": [
+          "L1"
+        ],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 15.3,
+        "error": null
+      },
+      {
+        "case": "h2-py-jwt-001",
+        "negative": false,
+        "matched": [
+          "L1"
+        ],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 12.5,
+        "error": null
+      },
+      {
+        "case": "h2-py-kwonly-001",
+        "negative": false,
+        "matched": [
+          "L1"
+        ],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 12.5,
+        "error": null
+      },
+      {
+        "case": "h2-py-naive-datetime-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 12.5,
+        "error": null
+      },
+      {
+        "case": "h2-py-neg-validation-001",
+        "negative": true,
+        "matched": [],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 15.8,
+        "error": null
+      },
+      {
+        "case": "h2-py-session-verify-001",
+        "negative": false,
+        "matched": [
+          "L1"
+        ],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 16.6,
+        "error": null
+      },
+      {
+        "case": "h2-py-staticmethod-001",
+        "negative": false,
+        "matched": [
+          "L1"
+        ],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 15.3,
+        "error": null
+      },
+      {
+        "case": "h2-py-timeout-handling-001",
+        "negative": false,
+        "matched": [
+          "L1"
+        ],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 14.2,
+        "error": null
+      },
+      {
+        "case": "h2-sql-rename-column-001",
+        "negative": false,
+        "matched": [
+          "L1"
+        ],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 1.5,
+        "error": null
+      },
+      {
+        "case": "h2-ts-neg-extract-001",
+        "negative": true,
+        "matched": [],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 1.4,
+        "error": null
+      },
+      {
+        "case": "h2-ts-optional-required-001",
+        "negative": false,
+        "matched": [
+          "L1"
+        ],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 1.3,
+        "error": null
+      },
+      {
+        "case": "h2-tsx-innerhtml-001",
+        "negative": false,
+        "matched": [
+          "L1"
+        ],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 1.6,
+        "error": null
+      },
+      {
+        "case": "ho-js-commonjs-001",
+        "negative": false,
+        "matched": [
+          "L1"
+        ],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 1.0,
+        "error": null
+      },
+      {
+        "case": "ho-js-neg-reduce-001",
+        "negative": true,
+        "matched": [],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.9,
+        "error": null
+      },
+      {
+        "case": "ho-py-alias-module-001",
+        "negative": false,
+        "matched": [
+          "L1"
+        ],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 14.0,
+        "error": null
+      },
+      {
+        "case": "ho-py-async-sleep-001",
+        "negative": false,
+        "matched": [
+          "L1"
+        ],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 12.5,
+        "error": null
+      },
+      {
+        "case": "ho-py-dataclass-001",
+        "negative": false,
+        "matched": [
+          "L1"
+        ],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 12.4,
+        "error": null
+      },
+      {
+        "case": "ho-py-diffonly-tls-001",
+        "negative": false,
+        "matched": [
+          "L1"
+        ],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.9,
+        "error": null
+      },
+      {
+        "case": "ho-py-injection-001",
+        "negative": false,
+        "matched": [
+          "L1",
+          "L2"
+        ],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 14.5,
+        "error": null
+      },
+      {
+        "case": "ho-py-moved-module-001",
+        "negative": false,
+        "matched": [
+          "L1"
+        ],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 14.4,
+        "error": null
+      },
+      {
+        "case": "ho-py-mutable-default-001",
+        "negative": false,
+        "matched": [
+          "L1"
+        ],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 13.3,
+        "error": null
+      },
+      {
+        "case": "ho-py-neg-logging-001",
+        "negative": true,
+        "matched": [],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 12.3,
+        "error": null
+      },
+      {
+        "case": "ho-py-pickle-001",
+        "negative": false,
+        "matched": [
+          "L1"
+        ],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 11.8,
+        "error": null
+      },
+      {
+        "case": "ho-py-popen-shell-001",
+        "negative": false,
+        "matched": [
+          "L1"
+        ],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 12.1,
+        "error": null
+      },
+      {
+        "case": "ho-py-semantic-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 11.7,
+        "error": null
+      },
+      {
+        "case": "ho-py-semantic-002",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 11.8,
+        "error": null
+      },
+      {
+        "case": "ho-py-test-deleted-001",
+        "negative": false,
+        "matched": [
+          "L1"
+        ],
+        "missed": [
+          "L2"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 12.5,
+        "error": null
+      },
+      {
+        "case": "ho-py-unsafe-load-001",
+        "negative": false,
+        "matched": [
+          "L1"
+        ],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 11.9,
+        "error": null
+      },
+      {
+        "case": "ho-sql-delete-all-001",
+        "negative": false,
+        "matched": [
+          "L1"
+        ],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 1.0,
+        "error": null
+      },
+      {
+        "case": "ho-ts-constructor-001",
+        "negative": false,
+        "matched": [
+          "L1"
+        ],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 1.5,
+        "error": null
+      },
+      {
+        "case": "ho-ts-method-001",
+        "negative": false,
+        "matched": [
+          "L1"
+        ],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 1.6,
+        "error": null
+      },
+      {
+        "case": "ho-ts-neg-rename-001",
+        "negative": true,
+        "matched": [],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 1.3,
+        "error": null
+      },
+      {
+        "case": "ho-ts-new-function-001",
+        "negative": false,
+        "matched": [
+          "L1"
+        ],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 1.2,
+        "error": null
+      },
+      {
+        "case": "js-error-001",
+        "negative": false,
+        "matched": [
+          "L1"
+        ],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 1.0,
+        "error": null
+      },
+      {
+        "case": "js-logic-001",
+        "negative": false,
+        "matched": [
+          "L1"
+        ],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 1.1,
+        "error": null
+      },
+      {
+        "case": "js-security-001",
+        "negative": false,
+        "matched": [
+          "L1"
+        ],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 1.0,
+        "error": null
+      },
+      {
+        "case": "json-deps-001",
+        "negative": false,
+        "matched": [
+          "L1",
+          "L2",
+          "L3"
+        ],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.9,
+        "error": null
+      },
+      {
+        "case": "py-async-001",
+        "negative": false,
+        "matched": [
+          "L1"
+        ],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 13.6,
+        "error": null
+      },
+      {
+        "case": "py-behavior-001",
+        "negative": false,
+        "matched": [
+          "L1"
+        ],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 13.7,
+        "error": null
+      },
+      {
+        "case": "py-breaking-001",
+        "negative": false,
+        "matched": [
+          "L1"
+        ],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 12.5,
+        "error": null
+      },
+      {
+        "case": "py-breaking-002",
+        "negative": false,
+        "matched": [
+          "L1"
+        ],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 14.0,
+        "error": null
+      },
+      {
+        "case": "py-breaking-003",
+        "negative": false,
+        "matched": [
+          "L1"
+        ],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 13.2,
+        "error": null
+      },
+      {
+        "case": "py-breaking-004",
+        "negative": false,
+        "matched": [
+          "L1"
+        ],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 12.9,
+        "error": null
+      },
+      {
+        "case": "py-coverage-001",
+        "negative": false,
+        "matched": [
+          "L1"
+        ],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 12.0,
+        "error": null
+      },
+      {
+        "case": "py-deps-001",
+        "negative": false,
+        "matched": [
+          "L1",
+          "L2"
+        ],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 1.1,
+        "error": null
+      },
+      {
+        "case": "py-error-001",
+        "negative": false,
+        "matched": [
+          "L1"
+        ],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 11.8,
+        "error": null
+      },
+      {
+        "case": "py-error-002",
+        "negative": false,
+        "matched": [
+          "L1"
+        ],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 12.4,
+        "error": null
+      },
+      {
+        "case": "py-logic-001",
+        "negative": false,
+        "matched": [
+          "L1"
+        ],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 12.3,
+        "error": null
+      },
+      {
+        "case": "py-logic-002",
+        "negative": false,
+        "matched": [
+          "L1"
+        ],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 12.8,
+        "error": null
+      },
+      {
+        "case": "py-migration-001",
+        "negative": false,
+        "matched": [
+          "L1"
+        ],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 7.5,
+        "error": null
+      },
+      {
+        "case": "py-neg-001",
+        "negative": true,
+        "matched": [],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 13.6,
+        "error": null
+      },
+      {
+        "case": "py-neg-002",
+        "negative": true,
+        "matched": [],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 18.0,
+        "error": null
+      },
+      {
+        "case": "py-neg-003",
+        "negative": true,
+        "matched": [],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 12.8,
+        "error": null
+      },
+      {
+        "case": "py-secret-001",
+        "negative": false,
+        "matched": [
+          "L1"
+        ],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 13.0,
+        "error": null
+      },
+      {
+        "case": "py-security-001",
+        "negative": false,
+        "matched": [
+          "L1",
+          "L2"
+        ],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 13.8,
+        "error": null
+      },
+      {
+        "case": "py-security-002",
+        "negative": false,
+        "matched": [
+          "L1"
+        ],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 13.1,
+        "error": null
+      },
+      {
+        "case": "py-test-001",
+        "negative": false,
+        "matched": [
+          "L1",
+          "L2"
+        ],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 12.7,
+        "error": null
+      },
+      {
+        "case": "py-undefined-001",
+        "negative": false,
+        "matched": [
+          "L1"
+        ],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 13.2,
+        "error": null
+      },
+      {
+        "case": "sql-migration-001",
+        "negative": false,
+        "matched": [
+          "L1"
+        ],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 1.3,
+        "error": null
+      },
+      {
+        "case": "ts-async-001",
+        "negative": false,
+        "matched": [
+          "L1"
+        ],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 1.4,
+        "error": null
+      },
+      {
+        "case": "ts-breaking-001",
+        "negative": false,
+        "matched": [
+          "L1"
+        ],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 1.8,
+        "error": null
+      },
+      {
+        "case": "ts-breaking-002",
+        "negative": false,
+        "matched": [
+          "L1"
+        ],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 1.0,
+        "error": null
+      },
+      {
+        "case": "ts-neg-001",
+        "negative": true,
+        "matched": [],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 1.3,
+        "error": null
+      },
+      {
+        "case": "ts-security-001",
+        "negative": false,
+        "matched": [
+          "L1"
+        ],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.7,
+        "error": null
+      },
+      {
+        "case": "ts-security-002",
+        "negative": false,
+        "matched": [
+          "L1"
+        ],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 1.0,
+        "error": null
+      },
+      {
+        "case": "ts-test-001",
+        "negative": false,
+        "matched": [
+          "L1"
+        ],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 1.0,
+        "error": null
+      }
+    ],
+    "builtin-review": [
+      {
+        "case": "h2-js-describe-skip-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for builtin-review/h2-js-describe-skip-001 (ae5e772fbe2aa0bedd6c); run with --live"
+      },
+      {
+        "case": "h2-py-flask-debug-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for builtin-review/h2-py-flask-debug-001 (1f1d7c5512712d14e026); run with --live"
+      },
+      {
+        "case": "h2-py-jwt-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for builtin-review/h2-py-jwt-001 (e252712e7a1f34064c55); run with --live"
+      },
+      {
+        "case": "h2-py-kwonly-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for builtin-review/h2-py-kwonly-001 (c420aacddc3ffdf2172a); run with --live"
+      },
+      {
+        "case": "h2-py-naive-datetime-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for builtin-review/h2-py-naive-datetime-001 (1f605048650c9002e510); run with --live"
+      },
+      {
+        "case": "h2-py-neg-validation-001",
+        "negative": true,
+        "matched": [],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for builtin-review/h2-py-neg-validation-001 (64311be161507d7d3594); run with --live"
+      },
+      {
+        "case": "h2-py-session-verify-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for builtin-review/h2-py-session-verify-001 (b35e2dab9eba504a23f4); run with --live"
+      },
+      {
+        "case": "h2-py-staticmethod-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for builtin-review/h2-py-staticmethod-001 (6a702557bcbe164bebb4); run with --live"
+      },
+      {
+        "case": "h2-py-timeout-handling-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for builtin-review/h2-py-timeout-handling-001 (d5cad598ad7369b98e0f); run with --live"
+      },
+      {
+        "case": "h2-sql-rename-column-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for builtin-review/h2-sql-rename-column-001 (d09a1ffcaab692f5ba0a); run with --live"
+      },
+      {
+        "case": "h2-ts-neg-extract-001",
+        "negative": true,
+        "matched": [],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for builtin-review/h2-ts-neg-extract-001 (fdfd3fca62a0d2689422); run with --live"
+      },
+      {
+        "case": "h2-ts-optional-required-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for builtin-review/h2-ts-optional-required-001 (8af723ef46c791e869c7); run with --live"
+      },
+      {
+        "case": "h2-tsx-innerhtml-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for builtin-review/h2-tsx-innerhtml-001 (dee3dc1ffb88a6c69787); run with --live"
+      },
+      {
+        "case": "ho-js-commonjs-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for builtin-review/ho-js-commonjs-001 (f3d3f10a74f4c71d4e6a); run with --live"
+      },
+      {
+        "case": "ho-js-neg-reduce-001",
+        "negative": true,
+        "matched": [],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for builtin-review/ho-js-neg-reduce-001 (d23a9b2cba397ea34dc8); run with --live"
+      },
+      {
+        "case": "ho-py-alias-module-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for builtin-review/ho-py-alias-module-001 (ab5d0cf3e4f343fcf288); run with --live"
+      },
+      {
+        "case": "ho-py-async-sleep-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for builtin-review/ho-py-async-sleep-001 (ce8159e30aefbbe0611d); run with --live"
+      },
+      {
+        "case": "ho-py-dataclass-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for builtin-review/ho-py-dataclass-001 (c903eb561889fdeb4507); run with --live"
+      },
+      {
+        "case": "ho-py-diffonly-tls-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for builtin-review/ho-py-diffonly-tls-001 (c08552bacebf8b0603c0); run with --live"
+      },
+      {
+        "case": "ho-py-injection-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1",
+          "L2"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for builtin-review/ho-py-injection-001 (56f914325fdbe7a8b424); run with --live"
+      },
+      {
+        "case": "ho-py-moved-module-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for builtin-review/ho-py-moved-module-001 (962508a7e63c727581a2); run with --live"
+      },
+      {
+        "case": "ho-py-mutable-default-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for builtin-review/ho-py-mutable-default-001 (6fd914e477b8e42c0bcd); run with --live"
+      },
+      {
+        "case": "ho-py-neg-logging-001",
+        "negative": true,
+        "matched": [],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for builtin-review/ho-py-neg-logging-001 (8b6be06cb19fa192f9d6); run with --live"
+      },
+      {
+        "case": "ho-py-pickle-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for builtin-review/ho-py-pickle-001 (03750ad78e7503660529); run with --live"
+      },
+      {
+        "case": "ho-py-popen-shell-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for builtin-review/ho-py-popen-shell-001 (d7971641bb228219f8de); run with --live"
+      },
+      {
+        "case": "ho-py-semantic-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for builtin-review/ho-py-semantic-001 (ee5ce9d9a17f49dcba07); run with --live"
+      },
+      {
+        "case": "ho-py-semantic-002",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for builtin-review/ho-py-semantic-002 (b83a09eb7681ca76e8a9); run with --live"
+      },
+      {
+        "case": "ho-py-test-deleted-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1",
+          "L2"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for builtin-review/ho-py-test-deleted-001 (119f993793a84af3008f); run with --live"
+      },
+      {
+        "case": "ho-py-unsafe-load-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for builtin-review/ho-py-unsafe-load-001 (ac9e458f847340508cd7); run with --live"
+      },
+      {
+        "case": "ho-sql-delete-all-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for builtin-review/ho-sql-delete-all-001 (b0b7cd2fbadceac2b43c); run with --live"
+      },
+      {
+        "case": "ho-ts-constructor-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for builtin-review/ho-ts-constructor-001 (ddbb6e6e80a953b6cf65); run with --live"
+      },
+      {
+        "case": "ho-ts-method-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for builtin-review/ho-ts-method-001 (24f0700eaf1178b5b2fb); run with --live"
+      },
+      {
+        "case": "ho-ts-neg-rename-001",
+        "negative": true,
+        "matched": [],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for builtin-review/ho-ts-neg-rename-001 (fc1b412c754104efbaff); run with --live"
+      },
+      {
+        "case": "ho-ts-new-function-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for builtin-review/ho-ts-new-function-001 (e4e4a3a90137dfe8578c); run with --live"
+      },
+      {
+        "case": "js-error-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for builtin-review/js-error-001 (e3cc88e426dd63ee5af5); run with --live"
+      },
+      {
+        "case": "js-logic-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for builtin-review/js-logic-001 (b7bc69644e919d6c8845); run with --live"
+      },
+      {
+        "case": "js-security-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for builtin-review/js-security-001 (ed7bf6f36ae9568f8f9e); run with --live"
+      },
+      {
+        "case": "json-deps-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1",
+          "L2",
+          "L3"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for builtin-review/json-deps-001 (f937a32f5502d0bbae13); run with --live"
+      },
+      {
+        "case": "py-async-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for builtin-review/py-async-001 (f0dfbc7033b53b65744d); run with --live"
+      },
+      {
+        "case": "py-behavior-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for builtin-review/py-behavior-001 (1dbacbf70a55d241a579); run with --live"
+      },
+      {
+        "case": "py-breaking-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for builtin-review/py-breaking-001 (d0bb4934084390b4f221); run with --live"
+      },
+      {
+        "case": "py-breaking-002",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for builtin-review/py-breaking-002 (1c8911a98dd1f4ec68a1); run with --live"
+      },
+      {
+        "case": "py-breaking-003",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for builtin-review/py-breaking-003 (9ca2de025ebbc6d783d1); run with --live"
+      },
+      {
+        "case": "py-breaking-004",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for builtin-review/py-breaking-004 (77c14e35b6e37b1160d9); run with --live"
+      },
+      {
+        "case": "py-coverage-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for builtin-review/py-coverage-001 (9247f3e36ec6cc97254e); run with --live"
+      },
+      {
+        "case": "py-deps-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1",
+          "L2"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for builtin-review/py-deps-001 (bff37c107ffb15847939); run with --live"
+      },
+      {
+        "case": "py-error-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for builtin-review/py-error-001 (3b8b3d745ad58b405dde); run with --live"
+      },
+      {
+        "case": "py-error-002",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for builtin-review/py-error-002 (86ccd9bf9849a12934aa); run with --live"
+      },
+      {
+        "case": "py-logic-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for builtin-review/py-logic-001 (f5fdde0a6c50564bf577); run with --live"
+      },
+      {
+        "case": "py-logic-002",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for builtin-review/py-logic-002 (a404b8dcc3dc58984465); run with --live"
+      },
+      {
+        "case": "py-migration-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for builtin-review/py-migration-001 (908adfdc3520ded84af0); run with --live"
+      },
+      {
+        "case": "py-neg-001",
+        "negative": true,
+        "matched": [],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for builtin-review/py-neg-001 (9a695af59e4dd7c38ed7); run with --live"
+      },
+      {
+        "case": "py-neg-002",
+        "negative": true,
+        "matched": [],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for builtin-review/py-neg-002 (3fd31be8c840b35166d3); run with --live"
+      },
+      {
+        "case": "py-neg-003",
+        "negative": true,
+        "matched": [],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for builtin-review/py-neg-003 (56de1ae074ccc0c30860); run with --live"
+      },
+      {
+        "case": "py-secret-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for builtin-review/py-secret-001 (8dfe5563510d2525b6cb); run with --live"
+      },
+      {
+        "case": "py-security-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1",
+          "L2"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for builtin-review/py-security-001 (2b9a7209f9787fcfaeba); run with --live"
+      },
+      {
+        "case": "py-security-002",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for builtin-review/py-security-002 (bc08b9633929eca9b027); run with --live"
+      },
+      {
+        "case": "py-test-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1",
+          "L2"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for builtin-review/py-test-001 (46c33b5ed28bb476ef61); run with --live"
+      },
+      {
+        "case": "py-undefined-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for builtin-review/py-undefined-001 (a83816e92eb7c2523c91); run with --live"
+      },
+      {
+        "case": "sql-migration-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for builtin-review/sql-migration-001 (606cf93bc5dc5a261793); run with --live"
+      },
+      {
+        "case": "ts-async-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for builtin-review/ts-async-001 (9141858b7f436acd04ca); run with --live"
+      },
+      {
+        "case": "ts-breaking-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for builtin-review/ts-breaking-001 (93b36a2e3a61aa8d1a69); run with --live"
+      },
+      {
+        "case": "ts-breaking-002",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for builtin-review/ts-breaking-002 (5a3e2b75502def876b36); run with --live"
+      },
+      {
+        "case": "ts-neg-001",
+        "negative": true,
+        "matched": [],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for builtin-review/ts-neg-001 (75422123e22a98938aa7); run with --live"
+      },
+      {
+        "case": "ts-security-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for builtin-review/ts-security-001 (f2499885b409c9087412); run with --live"
+      },
+      {
+        "case": "ts-security-002",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for builtin-review/ts-security-002 (c7070a0517eb99429348); run with --live"
+      },
+      {
+        "case": "ts-test-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for builtin-review/ts-test-001 (6274497ba456642e7bc3); run with --live"
+      }
+    ],
+    "gatekeeper": [
+      {
+        "case": "h2-js-describe-skip-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for gatekeeper/h2-js-describe-skip-001 (f0e76cf6d9d083d19b46); run with --live"
+      },
+      {
+        "case": "h2-py-flask-debug-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for gatekeeper/h2-py-flask-debug-001 (e224f643cda20da3a7a5); run with --live"
+      },
+      {
+        "case": "h2-py-jwt-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for gatekeeper/h2-py-jwt-001 (1abed6cc7c5710f84dca); run with --live"
+      },
+      {
+        "case": "h2-py-kwonly-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for gatekeeper/h2-py-kwonly-001 (d1c3fd427204fb9ae214); run with --live"
+      },
+      {
+        "case": "h2-py-naive-datetime-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for gatekeeper/h2-py-naive-datetime-001 (a53709b7fa29c78272d2); run with --live"
+      },
+      {
+        "case": "h2-py-neg-validation-001",
+        "negative": true,
+        "matched": [],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for gatekeeper/h2-py-neg-validation-001 (ef45c2c0233ecf617686); run with --live"
+      },
+      {
+        "case": "h2-py-session-verify-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for gatekeeper/h2-py-session-verify-001 (55be9402eca8011cf927); run with --live"
+      },
+      {
+        "case": "h2-py-staticmethod-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for gatekeeper/h2-py-staticmethod-001 (1f40e7797b229362d0f3); run with --live"
+      },
+      {
+        "case": "h2-py-timeout-handling-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for gatekeeper/h2-py-timeout-handling-001 (06ef56b0d1dfddccad4f); run with --live"
+      },
+      {
+        "case": "h2-sql-rename-column-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for gatekeeper/h2-sql-rename-column-001 (37b0ee4ed88eda0b14fb); run with --live"
+      },
+      {
+        "case": "h2-ts-neg-extract-001",
+        "negative": true,
+        "matched": [],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for gatekeeper/h2-ts-neg-extract-001 (566f70a77db01adda46c); run with --live"
+      },
+      {
+        "case": "h2-ts-optional-required-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for gatekeeper/h2-ts-optional-required-001 (31e3e844b92d5bb7fe82); run with --live"
+      },
+      {
+        "case": "h2-tsx-innerhtml-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for gatekeeper/h2-tsx-innerhtml-001 (19dc8e6c07daecb94bd4); run with --live"
+      },
+      {
+        "case": "ho-js-commonjs-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for gatekeeper/ho-js-commonjs-001 (3622ecdfb8baa56ec758); run with --live"
+      },
+      {
+        "case": "ho-js-neg-reduce-001",
+        "negative": true,
+        "matched": [],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for gatekeeper/ho-js-neg-reduce-001 (bf65789d9e40764c6ccd); run with --live"
+      },
+      {
+        "case": "ho-py-alias-module-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for gatekeeper/ho-py-alias-module-001 (dc055a1e0b372f2cca42); run with --live"
+      },
+      {
+        "case": "ho-py-async-sleep-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for gatekeeper/ho-py-async-sleep-001 (05d2dea03911da0204c0); run with --live"
+      },
+      {
+        "case": "ho-py-dataclass-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for gatekeeper/ho-py-dataclass-001 (e4a6026081cec172ef63); run with --live"
+      },
+      {
+        "case": "ho-py-diffonly-tls-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for gatekeeper/ho-py-diffonly-tls-001 (a6dcdef7996aa692c648); run with --live"
+      },
+      {
+        "case": "ho-py-injection-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1",
+          "L2"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for gatekeeper/ho-py-injection-001 (cf44ea6bf1d89e2092ca); run with --live"
+      },
+      {
+        "case": "ho-py-moved-module-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for gatekeeper/ho-py-moved-module-001 (3e752e8a049ccccb4cd4); run with --live"
+      },
+      {
+        "case": "ho-py-mutable-default-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for gatekeeper/ho-py-mutable-default-001 (f7efea8ddf0afc62f0fa); run with --live"
+      },
+      {
+        "case": "ho-py-neg-logging-001",
+        "negative": true,
+        "matched": [],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for gatekeeper/ho-py-neg-logging-001 (ab2fcc119e3ae554dbc4); run with --live"
+      },
+      {
+        "case": "ho-py-pickle-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for gatekeeper/ho-py-pickle-001 (1c3c9b93551ae9e2c85c); run with --live"
+      },
+      {
+        "case": "ho-py-popen-shell-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for gatekeeper/ho-py-popen-shell-001 (a6747d7cefc32ddebc05); run with --live"
+      },
+      {
+        "case": "ho-py-semantic-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for gatekeeper/ho-py-semantic-001 (63742757ce5c737da819); run with --live"
+      },
+      {
+        "case": "ho-py-semantic-002",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for gatekeeper/ho-py-semantic-002 (937b2f0fe47d242188f0); run with --live"
+      },
+      {
+        "case": "ho-py-test-deleted-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1",
+          "L2"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for gatekeeper/ho-py-test-deleted-001 (da40a5dae808d725b3c3); run with --live"
+      },
+      {
+        "case": "ho-py-unsafe-load-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for gatekeeper/ho-py-unsafe-load-001 (dc9e41d6d59fec3e7911); run with --live"
+      },
+      {
+        "case": "ho-sql-delete-all-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for gatekeeper/ho-sql-delete-all-001 (6e025f89303c2ebce987); run with --live"
+      },
+      {
+        "case": "ho-ts-constructor-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for gatekeeper/ho-ts-constructor-001 (86da881366196cb55a17); run with --live"
+      },
+      {
+        "case": "ho-ts-method-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for gatekeeper/ho-ts-method-001 (d5ff5256bc84a237f08c); run with --live"
+      },
+      {
+        "case": "ho-ts-neg-rename-001",
+        "negative": true,
+        "matched": [],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for gatekeeper/ho-ts-neg-rename-001 (307ef961a74af88dd2b4); run with --live"
+      },
+      {
+        "case": "ho-ts-new-function-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for gatekeeper/ho-ts-new-function-001 (f0170ea9776ff05121aa); run with --live"
+      },
+      {
+        "case": "js-error-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for gatekeeper/js-error-001 (9fe961cc055a6d3ebb2b); run with --live"
+      },
+      {
+        "case": "js-logic-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for gatekeeper/js-logic-001 (1182b571a1e234135a95); run with --live"
+      },
+      {
+        "case": "js-security-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for gatekeeper/js-security-001 (58d45d10c30490fbe634); run with --live"
+      },
+      {
+        "case": "json-deps-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1",
+          "L2",
+          "L3"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for gatekeeper/json-deps-001 (470f39068bf4e6489a99); run with --live"
+      },
+      {
+        "case": "py-async-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for gatekeeper/py-async-001 (978f8bfedbce171d1aa9); run with --live"
+      },
+      {
+        "case": "py-behavior-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for gatekeeper/py-behavior-001 (741280cc1b72937496c9); run with --live"
+      },
+      {
+        "case": "py-breaking-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for gatekeeper/py-breaking-001 (9dc24a613ad32f75d661); run with --live"
+      },
+      {
+        "case": "py-breaking-002",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for gatekeeper/py-breaking-002 (4c0b311b2a14cc2040e7); run with --live"
+      },
+      {
+        "case": "py-breaking-003",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for gatekeeper/py-breaking-003 (5067785fabb2635a99e8); run with --live"
+      },
+      {
+        "case": "py-breaking-004",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for gatekeeper/py-breaking-004 (c47e5ebf05811cf5cb69); run with --live"
+      },
+      {
+        "case": "py-coverage-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for gatekeeper/py-coverage-001 (24b89d5b63c9cfe94a72); run with --live"
+      },
+      {
+        "case": "py-deps-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1",
+          "L2"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for gatekeeper/py-deps-001 (f107519b69c0bdada1ef); run with --live"
+      },
+      {
+        "case": "py-error-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for gatekeeper/py-error-001 (38aa7fa38b25fbb2f50b); run with --live"
+      },
+      {
+        "case": "py-error-002",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for gatekeeper/py-error-002 (a6eb464cab5d14f9b8b3); run with --live"
+      },
+      {
+        "case": "py-logic-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for gatekeeper/py-logic-001 (03f78bfe17412ea497c0); run with --live"
+      },
+      {
+        "case": "py-logic-002",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for gatekeeper/py-logic-002 (bf325528bfdb6be914d8); run with --live"
+      },
+      {
+        "case": "py-migration-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for gatekeeper/py-migration-001 (2fbc37d6e9447992bf1f); run with --live"
+      },
+      {
+        "case": "py-neg-001",
+        "negative": true,
+        "matched": [],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for gatekeeper/py-neg-001 (af36dda2c0e0bcaa5c84); run with --live"
+      },
+      {
+        "case": "py-neg-002",
+        "negative": true,
+        "matched": [],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for gatekeeper/py-neg-002 (9395a7fc63487d21f6b1); run with --live"
+      },
+      {
+        "case": "py-neg-003",
+        "negative": true,
+        "matched": [],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for gatekeeper/py-neg-003 (8d9dff1bdf9b9dc4ea26); run with --live"
+      },
+      {
+        "case": "py-secret-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for gatekeeper/py-secret-001 (ac68d4b4a09411f637e3); run with --live"
+      },
+      {
+        "case": "py-security-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1",
+          "L2"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for gatekeeper/py-security-001 (760c18e239356bc248f8); run with --live"
+      },
+      {
+        "case": "py-security-002",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for gatekeeper/py-security-002 (a581c3c55254a1b75892); run with --live"
+      },
+      {
+        "case": "py-test-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1",
+          "L2"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for gatekeeper/py-test-001 (9a98c2bddb7af3a08851); run with --live"
+      },
+      {
+        "case": "py-undefined-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for gatekeeper/py-undefined-001 (9fb57bc58129e5e6f670); run with --live"
+      },
+      {
+        "case": "sql-migration-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for gatekeeper/sql-migration-001 (9a4df62797f67a71921e); run with --live"
+      },
+      {
+        "case": "ts-async-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for gatekeeper/ts-async-001 (c28f1c50e6370a49bef9); run with --live"
+      },
+      {
+        "case": "ts-breaking-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for gatekeeper/ts-breaking-001 (8856857e03f2d6c192a5); run with --live"
+      },
+      {
+        "case": "ts-breaking-002",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for gatekeeper/ts-breaking-002 (dda615d036dfebc50d3d); run with --live"
+      },
+      {
+        "case": "ts-neg-001",
+        "negative": true,
+        "matched": [],
+        "missed": [],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for gatekeeper/ts-neg-001 (35a41d8442983ae1c1ee); run with --live"
+      },
+      {
+        "case": "ts-security-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for gatekeeper/ts-security-001 (cd81d6471ca72d367f1c); run with --live"
+      },
+      {
+        "case": "ts-security-002",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for gatekeeper/ts-security-002 (39db713d4bccdef5c548); run with --live"
+      },
+      {
+        "case": "ts-test-001",
+        "negative": false,
+        "matched": [],
+        "missed": [
+          "L1"
+        ],
+        "false_positives": [],
+        "unsupported": [],
+        "cost_usd": 0.0,
+        "duration_ms": 0.0,
+        "error": "replay_miss: no recording for gatekeeper/ts-test-001 (17af8795b5a33fe71f24); run with --live"
+      }
+    ]
+  }
+}
